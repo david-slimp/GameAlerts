@@ -28,7 +28,7 @@ Users can schedule alerts by exact date/time (today or future dates) or by durat
 - Plain HTML/CSS/TS (no framework for MVP)
 - ESLint + Prettier
 - Husky (git hooks)
-- Git/GitHub (repo URL TBD)
+- Git/GitHub (repo URL: https://github.com/david-slimp/GameAlerts.git)
 - No Howler for now; use built-in audio APIs
 
 ## Non-Goals (for MVP)

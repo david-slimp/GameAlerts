@@ -12,30 +12,33 @@
     />
   </head>
   <body>
-    <div class="page">
-      <header class="hero">
-        <div class="hero__text">
-          <p class="hero__tag">Game Alerts</p>
-          <h1>Never miss a cooldown, raid, or daily again.</h1>
-          <p class="hero__lead">
-            Set exact-time or countdown alerts, attach a message, and get a
-            sticky-note pop-up with sound when it fires.
-          </p>
-          <div class="hero__stats">
-            <div>
-              <span class="hero__stat">Multi-alert dashboard</span>
-              <span class="hero__stat">History log</span>
-            </div>
-            <div>
-              <span class="hero__stat">Visual pop-ups</span>
-              <span class="hero__stat">Audible reminders</span>
-            </div>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar__title">
+          <div class="sidebar__title-text">
+            <h1 id="app-title">Game Alerts</h1>
+            <span id="app-version" class="version-pill">v0.0.1</span>
+          </div>
+          <div class="sidebar__about">
+            <h2>Game Alerts</h2>
+            <p id="app-version-large" class="sidebar__about-version">v0.0.1</p>
+            <p class="sidebar__about-lead">
+              Never miss a cooldown, raid, or daily again.
+            </p>
+            <p class="sidebar__about-copy">
+              Set exact-time or countdown alerts, attach a message, and get a sticky-note
+              pop-up with sound when it fires.
+            </p>
+            <ul>
+              <li>Multi-alert dashboard</li>
+              <li>History log</li>
+              <li>Visual pop-ups</li>
+              <li>Audible reminders</li>
+            </ul>
           </div>
         </div>
-      </header>
 
-      <main class="layout">
-        <section class="panel">
+        <section class="sidebar__panel">
           <h2>Create an alert</h2>
           <form id="alert-form" class="form">
             <label class="field">
@@ -44,24 +47,40 @@
                 id="alert-message"
                 name="message"
                 type="text"
-                placeholder="Upgrade shields, start raid, collect rewards"
+                placeholder="Check build progress, Collect rewards, Send workers"
                 required
               />
             </label>
 
             <div class="field-group">
               <label class="field">
-                <span>Exact date & time</span>
+                <span class="field__label-row">
+                  <span class="radio-label">
+                    <input
+                      id="mode-exact"
+                      name="mode"
+                      type="radio"
+                      value="exact"
+                      checked
+                    />
+                    Exact date & time
+                  </span>
+                  <button id="set-now" type="button" class="mini-btn">Now</button>
+                </span>
                 <input id="alert-datetime" name="datetime" type="datetime-local" />
               </label>
               <label class="field">
-                <span>Or countdown (minutes)</span>
+                <span class="radio-label">
+                  <input id="mode-countdown" name="mode" type="radio" value="countdown" />
+                  Countdown (minutes)
+                </span>
                 <input
                   id="alert-minutes"
                   name="minutes"
                   type="number"
                   min="1"
                   placeholder="45"
+                  disabled
                 />
               </label>
             </div>
@@ -77,31 +96,103 @@
                   placeholder="120"
                 />
               </label>
-              <label class="field checkbox">
-                <input id="alert-sound" name="sound" type="checkbox" checked />
-                <span>Play sound</span>
-              </label>
+              <div class="sound-row">
+                <label class="field checkbox">
+                  <input id="alert-sound" name="sound" type="checkbox" checked />
+                  <span>Play sound</span>
+                </label>
+                <div class="sound-select" aria-label="Sound type">
+                  <input id="alert-sound-type" name="soundType" type="hidden" value="A" />
+                  <button
+                    class="sound-btn is-active"
+                    type="button"
+                    data-sound="A"
+                    title="Siren"
+                    aria-label="Siren"
+                  >
+                    A
+                  </button>
+                  <button
+                    class="sound-btn"
+                    type="button"
+                    data-sound="B"
+                    title="Phone"
+                    aria-label="Phone"
+                  >
+                    B
+                  </button>
+                  <button
+                    class="sound-btn"
+                    type="button"
+                    data-sound="C"
+                    title="Chime"
+                    aria-label="Chime"
+                  >
+                    C
+                  </button>
+                </div>
+              </div>
+            </div>
+            <label class="field slider">
+              <span id="volume-label">Volume: 80%</span>
+              <input
+                id="alert-volume"
+                name="volume"
+                type="range"
+                min="0"
+                max="100"
+                value="80"
+              />
+              <div class="slider__labels">
+                <span>Mute</span>
+                <span>100%</span>
+              </div>
+            </label>
+
+            <div class="notification-toggle">
+              <button id="notification-button" type="button" class="ghost-btn">
+                Enable desktop notifications
+              </button>
+              <div class="notification-status">
+                <span class="meta">Status:</span>
+                <span id="notification-status" class="meta">Not enabled</span>
+              </div>
             </div>
 
             <button type="submit" class="btn">Set alert</button>
           </form>
         </section>
+        <div class="sidebar__spacer"></div>
+      </aside>
 
-        <section class="panel">
-          <div class="panel__header">
-            <h2>Upcoming alerts</h2>
-            <span id="upcoming-count" class="pill">0</span>
-          </div>
-          <div id="upcoming-list" class="list empty">No alerts yet.</div>
-        </section>
+      <main class="page">
+        <div class="layout">
+          <section class="panel">
+            <div class="panel__header">
+              <h2>Upcoming alerts</h2>
+              <span id="upcoming-count" class="pill">0</span>
+            </div>
+            <div id="upcoming-list" class="list empty">No alerts yet.</div>
+          </section>
 
-        <section class="panel">
-          <div class="panel__header">
-            <h2>History</h2>
-            <span id="history-count" class="pill">0</span>
-          </div>
-          <div id="history-list" class="list empty">No alerts fired yet.</div>
-        </section>
+          <section class="panel">
+            <div class="panel__header">
+              <div class="panel__title">
+                <h2>History</h2>
+                <div class="panel__actions">
+                  <button id="history-clear" type="button" class="ghost-btn small">
+                    Clear All
+                  </button>
+                  <button id="clear-popups" type="button" class="ghost-btn small">
+                    Clear Popups
+                  </button>
+                </div>
+              </div>
+              <span id="history-count" class="pill">0</span>
+            </div>
+            <div id="history-list" class="list empty">No alerts fired yet.</div>
+          </section>
+        </div>
       </main>
     </div>
 
