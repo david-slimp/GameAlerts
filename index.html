@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Alerts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero__text">
+          <p class="hero__tag">Game Alerts</p>
+          <h1>Never miss a cooldown, raid, or daily again.</h1>
+          <p class="hero__lead">
+            Set exact-time or countdown alerts, attach a message, and get a
+            sticky-note pop-up with sound when it fires.
+          </p>
+          <div class="hero__stats">
+            <div>
+              <span class="hero__stat">Multi-alert dashboard</span>
+              <span class="hero__stat">History log</span>
+            </div>
+            <div>
+              <span class="hero__stat">Visual pop-ups</span>
+              <span class="hero__stat">Audible reminders</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel">
+          <h2>Create an alert</h2>
+          <form id="alert-form" class="form">
+            <label class="field">
+              <span>Alert message</span>
+              <input
+                id="alert-message"
+                name="message"
+                type="text"
+                placeholder="Upgrade shields, start raid, collect rewards"
+                required
+              />
+            </label>
+
+            <div class="field-group">
+              <label class="field">
+                <span>Exact date & time</span>
+                <input id="alert-datetime" name="datetime" type="datetime-local" />
+              </label>
+              <label class="field">
+                <span>Or countdown (minutes)</span>
+                <input
+                  id="alert-minutes"
+                  name="minutes"
+                  type="number"
+                  min="1"
+                  placeholder="45"
+                />
+              </label>
+            </div>
+
+            <div class="field-group">
+              <label class="field">
+                <span>Repeat every (minutes, optional)</span>
+                <input
+                  id="alert-repeat"
+                  name="repeat"
+                  type="number"
+                  min="1"
+                  placeholder="120"
+                />
+              </label>
+              <label class="field checkbox">
+                <input id="alert-sound" name="sound" type="checkbox" checked />
+                <span>Play sound</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn">Set alert</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <h2>Upcoming alerts</h2>
+            <span id="upcoming-count" class="pill">0</span>
+          </div>
+          <div id="upcoming-list" class="list empty">No alerts yet.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__header">
+            <h2>History</h2>
+            <span id="history-count" class="pill">0</span>
+          </div>
+          <div id="history-list" class="list empty">No alerts fired yet.</div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast-zone" class="toast-zone" aria-live="polite"></div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

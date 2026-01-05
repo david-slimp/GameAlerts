@@ -1,0 +1,6 @@
+name: "Game Alerts",
+path: "GameAlerts/",
+thumb: "GameAlerts/game_alerts-thumb-01.png",
+version: "0.0.1",
+desc: "Web-based alert and notification dashboard for gamers",
+modified: "2026-01-04"
